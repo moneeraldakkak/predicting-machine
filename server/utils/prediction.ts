@@ -2,7 +2,10 @@ import type { FailurePrediction, PredictionRequest } from '../../shared/api'
 import type { Parameters, Reading } from '../../shared/simulation'
 
 export async function predictFailure(input: PredictionRequest): Promise<FailurePrediction> {
-  return predict(input.reading, input.parameters)
+  const base = process.env.MODEL_URL || 'http://127.0.0.1:8000'
+  return await $fetch<FailurePrediction>(base + '/predict', {
+    method: 'POST', body: input, timeout: 8000, retry: 0,
+  })
 }
 
 export function predict(r: Reading, p: Parameters): FailurePrediction {

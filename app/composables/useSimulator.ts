@@ -77,7 +77,6 @@ export function useSimulator() {
       history.value = [...history.value.slice(-59), result.reading]
       error.value = ''
       if (result.prediction.status !== previousStatus) log(`${result.prediction.status}: ${result.prediction.cause}`)
-      if (result.prediction.seconds === 0) { running.value = false; log('Protective stop · simulated failure threshold reached') }
     } catch { if (current === generation) { prediction.value = null; error.value = 'Connection interrupted. Stop and start the machine to retry.'; running.value = false; log('Simulation paused · API unavailable') } }
     finally { busy.value = false }
   }
